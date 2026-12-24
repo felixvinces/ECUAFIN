@@ -1,0 +1,19 @@
+name: Publicar APK
+# Al subir una etiqueta (v2.0, v2.1...) crea la versión descargable con la APK ya firmada.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear la versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum ECUAFIN.apk > ECUAFIN.apk.sha256
+          gh release create "$TAG" ECUAFIN.apk ECUAFIN.apk.sha256 --verify-tag --title "ECUAFIN ${TAG#v}" --notes-file NOVEDADES.md

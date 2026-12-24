@@ -1,0 +1,7 @@
+# Clave de firma: nunca se sube. Quien la tenga puede publicar versiones falsas.
+firma/
+*.jks
+*.keystore
+clave.txt
+build/
+.claude/
